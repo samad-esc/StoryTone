@@ -45,6 +45,53 @@ class EmotionEngine:
 
         return normalized_emotion, score
 
+    def get_all_emotion_scores(self, text):
+        """
+        Returns full emotion distribution for debugging/analysis.
+        """
+
+        if not text or not text.strip():
+            return {"neutral": 1.0}
+
+        results = self.classifier(text)[0]
+
+        return {
+            item["label"]: round(item["score"], 4)
+            for item in results
+        }
+
+    def analyze_emotion(self, text):
+        """
+        Returns rich emotional analysis for narrative intelligence.
+        """
+
+        if not text or not text.strip():
+            return {
+                "dominant_emotion": "neutral",
+                "confidence": 1.0,
+                "emotion_vector": {"neutral": 1.0}
+            }
+
+        results = self.classifier(text)
+
+        if isinstance(results[0], list):
+            results = results[0]
+
+        emotion_scores = {
+            item["label"].lower(): round(item["score"], 4)
+            for item in results
+        }
+
+        dominant = max(emotion_scores, key=emotion_scores.get)
+
+        normalized_emotion = self._normalize_emotion(dominant)
+
+        return {
+            "dominant_emotion": normalized_emotion,
+            "confidence": emotion_scores[dominant],
+            "emotion_vector": emotion_scores
+        }
+
     def _normalize_emotion(self, raw_label):
         """
         Maps raw model labels to supported emotion set.
@@ -55,9 +102,3 @@ class EmotionEngine:
 
         # Fallback
         return "neutral"
-    def get_all_emotion_scores(self, text):
-        """
-        Returns full emotion distribution for debugging/analysis.
-        """
-        results = self.classifier(text)[0]
-        return {item["label"]: item["score"] for item in results}
