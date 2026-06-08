@@ -3,6 +3,7 @@ from music_engine import MusicEngine
 from pydub import AudioSegment
 from nltk.tokenize import sent_tokenize
 from scene_engine import SceneEngine
+from arc_engine import ArcEngine
 import nltk
 import os
 
@@ -20,6 +21,7 @@ class StoryPipeline:
         self.emotion_engine = EmotionEngine()
         self.music_engine = MusicEngine()
         self.scene_engine = SceneEngine()
+        self.arc_engine = ArcEngine()
 
     def process_story(self, story_text):
         """
@@ -64,7 +66,13 @@ class StoryPipeline:
                 part,
                 dominant_emotion
             )
-
+            
+            arc_stage = (
+                self.arc_engine.detect_arc_stage(
+                    idx,
+                    len(parts)
+                )
+            )
             emotion_vector = analysis["emotion_vector"]
 
             confidence = analysis["confidence"]
@@ -81,9 +89,9 @@ class StoryPipeline:
 
             print(
                 f"[Pipeline] Segment {idx+1}: "
+                f"{arc_stage} | "
                 f"{scene_type} | "
-                f"{dominant_emotion} "
-                f"({round(confidence,2)})"
+                f"{dominant_emotion}"
             )
 
             # 4. Store emotional state
@@ -95,6 +103,7 @@ class StoryPipeline:
                 "is_climax": is_climax,
                 "is_release": is_release,
                 "scene_type": scene_type,
+                "arc_stage": arc_stage,
             })
 
             # 5. Generate music
