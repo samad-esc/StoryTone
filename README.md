@@ -1,180 +1,319 @@
-# StoryTone – Emotion-Driven AI Music Generator
+# 🎼 StoryTone
 
-StoryTone is an end-to-end AI system that converts narrative text into evolving background music by analyzing emotions and generating mood-aligned soundscapes. It combines transformer-based emotion detection with custom sound synthesis to create expressive, dynamic audio that follows the emotional journey of a story.
+### Emotionally Adaptive Cinematic Soundtrack Generation Using AI
 
-The project is being built with a strong emphasis on clean architecture, explainability, and product-quality engineering rather than as a toy demo.
+StoryTone is an AI-powered system that transforms stories into emotionally evolving cinematic soundtracks.
 
----
+It analyzes:
+- narrative emotions
+- emotional pacing
+- tension progression
+- climax/release arcs
+- atmospheric continuity
 
-## Project Status
+and generates adaptive cinematic soundscapes that evolve dynamically with the story.
 
-Phase 2 – Emotion Engine & Music Engine (In Progress)
-
-Core pipeline, emotion detection, and sound generation are functional. Refinement of sound design, transitions, and UI experience is ongoing.
-
----
-
-## Vision
-
-To build a clean, explainable, and creative AI product that blends storytelling and music through emotion-aware sound generation.
-
-The goal is to design StoryTone as a modular, extensible system that demonstrates strong engineering discipline and creative application of AI, suitable for real-world use and technical evaluation.
-
----
-
-## Overview
-
-Stories naturally carry emotional progression, but background music is often static and disconnected from the narrative. StoryTone addresses this gap by dynamically generating music that follows the emotional flow of a story in real time.
-
-The system processes a story sentence by sentence, detects the dominant emotion at each stage, and generates corresponding audio segments that are stitched together into a continuous soundtrack. The result is an evolving musical experience that mirrors the emotional arc of the story.
+Unlike traditional emotion-to-audio systems, StoryTone focuses on:
+- emotional continuity
+- cinematic pacing
+- adaptive soundtrack behavior
+- emotional realism
+- narrative-aware sound design
 
 ---
 
-## Key Features
+# 🚀 Features
 
-- Transformer-based emotion detection from text  
-- Emotion-specific sound generation using custom audio synthesis  
-- End-to-end story-to-music pipeline  
-- Modular system design with clear separation of concerns  
-- Interactive web interface for real-time use  
-- Downloadable audio output in WAV format  
-
----
-
-## System Architecture
-
-The system is designed as a clean, modular pipeline:
-
-User Input (Story)  
-→ Emotion Engine (NLP)  
-→ Emotion to Music Mapping  
-→ Music Engine (Sound Synthesis)  
-→ Audio Stitching Pipeline  
-→ Final Soundtrack Output  
-
-Each component is isolated for clarity, maintainability, and ease of debugging.
+## 🧠 Narrative Intelligence
+- Transformer-based emotion analysis
+- Emotion vector extraction
+- Confidence-aware emotional processing
+- Narrative emotion timeline generation
+- Emotional continuity tracking
+- Narrative tension modeling
+- Climax and release detection
 
 ---
 
-## Emotion Engine
-
-The emotion engine is built using a pretrained transformer-based NLP model. It analyzes each sentence of the story and returns the dominant emotion along with a confidence score.
-
-To maintain predictable system behavior, raw model outputs are normalized into a controlled set of supported emotions.
-
-Supported emotions:
-- Joy  
-- Sadness  
-- Anger  
-- Fear  
-- Love  
-- Surprise  
-- Neutral  
-
-This controlled mapping makes the emotion layer reliable, explainable, and easy to extend.
+## 🎭 Emotional Dynamics
+- Emotion blending
+- Emotional energy scaling
+- Dynamic emotional pacing
+- Tension progression tracking
+- Emotional release behavior
+- Adaptive emotional transitions
 
 ---
 
-## Music Engine
-
-The music engine generates ambient, chord-based soundscapes based on the detected emotion. Instead of using random or pre-recorded audio, sound is synthesized programmatically to allow full control over mood and texture.
-
-The engine incorporates:
-- emotion-specific frequency mapping  
-- harmonic chord structures  
-- smooth fade-in and fade-out  
-- slow amplitude modulation for movement  
-- emotion-based texture shaping  
-
-The focus is on expressive and intentional sound design rather than complex musical composition.
+## 🎵 Adaptive Soundtrack Synthesis
+- Dynamic soundtrack generation
+- Cinematic parameter mapping
+- Adaptive modulation
+- Emotion-aware pacing
+- Emotional intensity interpolation
+- Smooth soundtrack transitions
 
 ---
 
-## Pipeline Orchestration
-
-The pipeline coordinates the complete system flow:
-
-1. Split the story into sentences  
-2. Detect emotion for each sentence  
-3. Generate emotion-based audio segment  
-4. Append segments in sequence  
-5. Export the final combined soundtrack  
-
-This orchestration layer is designed to be easy to debug, easy to extend, and easy to explain in technical discussions.
+## 🌌 Cinematic Sound Design
+- Ambient atmosphere layering
+- Atmospheric texture generation
+- Tension pulse system
+- Emotional afterglow persistence
+- Ambient continuity memory
+- Smooth cinematic interpolation
+- Crossfaded audio transitions
 
 ---
 
-## Web Interface
-
-The application includes a clean, minimal web interface built using Streamlit.
-
-Users can:
-- paste a story  
-- generate an emotional soundtrack  
-- listen to the output in the browser  
-- download the generated audio file  
-
-The UI is intentionally kept simple and product-like to focus on functionality and clarity.
+## 📊 Interactive Visualization
+- Emotional progression timeline
+- Interactive Plotly emotion graphs
+- Explainable AI emotional analysis
+- Streamlit-based cinematic dashboard
 
 ---
 
-## Tech Stack
+# 🏗️ System Architecture
 
-Language: Python  
-NLP: HuggingFace Transformers  
-Audio Processing: NumPy, SciPy, pydub  
-UI: Streamlit  
-Backend Logic: Custom Pipeline Architecture  
-
----
-
-## Project Structure
-
-StoryTone/  
-├── app.py  
-├── pipeline.py  
-├── emotion_engine.py  
-├── music_engine.py  
-├── test_emotion.py  
-├── test_music.py  
-├── test_pipeline.py  
-├── assets/  
-└── README.md  
+```text
+Story Input
+    ↓
+Narrative Segmentation
+    ↓
+Emotion Analysis
+    ↓
+Emotion Timeline Generation
+    ↓
+Narrative Tension Modeling
+    ↓
+Adaptive Soundtrack Synthesis
+    ↓
+Cinematic Audio Layering
+    ↓
+Dynamic Emotional Soundtrack Output
+```
 
 ---
 
-## How to Run Locally
+# 🧪 Tech Stack
 
-Clone the repository  
-git clone <your-repo-url>  
-cd StoryTone  
-
-Create a virtual environment  
-python -m venv venv  
-
-Activate the environment (Windows)  
-venv\Scripts\activate  
-
-Install dependencies  
-pip install -r requirements.txt  
-
-Run the application  
-streamlit run app.py  
-
-Open in browser: http://localhost:8501
+- Python
+- Transformers (Hugging Face)
+- Streamlit
+- NumPy
+- SciPy
+- Pydub
+- NLTK
+- Plotly
+- Pandas
 
 ---
 
+# 📦 Installation
 
+## 1. Clone Repository
 
-## Future Improvements
-
-- Real instrument sampling  
-- Genre selection and style control  
-- Visual emotion timeline  
-- Real-time music generation  
-- Cloud deployment and scalability  
+```bash
+git clone https://github.com/samad-esc/StoryTone.git
+cd StoryTone
+```
 
 ---
 
+## 2. Create Virtual Environment
 
+### Windows
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+### Linux / Mac
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+---
+
+## 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 4. Download NLTK Resources
+
+Run once:
+
+```python
+import nltk
+nltk.download('punkt')
+nltk.download('punkt_tab')
+```
+
+---
+
+# ▶️ Run StoryTone
+
+```bash
+streamlit run app.py
+```
+
+---
+
+# 🎬 Current Capabilities
+
+StoryTone currently supports:
+
+✅ Narrative emotion analysis  
+✅ Emotional timeline generation  
+✅ Emotion blending  
+✅ Adaptive soundtrack synthesis  
+✅ Cinematic pacing behavior  
+✅ Tension and climax modeling  
+✅ Emotional release dynamics  
+✅ Atmospheric soundtrack continuity  
+✅ Interactive emotional visualization  
+
+---
+
+# 📂 Project Structure
+
+```text
+StoryTone/
+│
+├── app.py
+├── pipeline.py
+├── emotion_engine.py
+├── music_engine.py
+├── requirements.txt
+├── README.md
+│
+├── generated_audio/
+│
+└── assets/
+```
+
+---
+
+# 🧠 How StoryTone Works
+
+## 1. Narrative Segmentation
+The story is segmented into meaningful narrative units using NLTK sentence tokenization.
+
+---
+
+## 2. Emotion Analysis
+A transformer-based emotion classification model analyzes each narrative segment and extracts:
+- dominant emotion
+- confidence score
+- full emotion vector
+
+---
+
+## 3. Emotional Timeline Modeling
+StoryTone builds an emotional progression timeline that tracks:
+- emotional continuity
+- tension buildup
+- climax moments
+- emotional release
+
+---
+
+## 4. Adaptive Soundtrack Synthesis
+The soundtrack engine dynamically generates:
+- harmonic structures
+- adaptive modulation
+- emotional energy curves
+- cinematic pacing
+
+based on the evolving emotional state.
+
+---
+
+## 5. Cinematic Layering
+Multiple atmospheric layers are synthesized:
+- ambient bed
+- emotional harmonics
+- tension pulse
+- atmospheric texture
+
+to create cinematic depth and continuity.
+
+---
+
+# 🔮 Future Vision
+
+StoryTone is evolving toward a more advanced AI-assisted cinematic scoring engine with future goals including:
+
+- screenplay understanding
+- scene-aware soundtrack generation
+- semantic narrative analysis
+- long-term narrative memory
+- AI-assisted orchestration
+- adaptive soundtrack export pipelines
+- cinematic soundtrack presets
+- LLM-powered narrative reasoning
+- intelligent pacing prediction
+
+---
+
+# 📸 Demo Preview
+
+
+![](image.png)
+
+Suggested additions:
+- Dashboard screenshot
+- Emotional timeline graph
+- Soundtrack generation preview
+- Emotional progression visualization
+
+---
+
+# 💡 Project Philosophy
+
+StoryTone is not just an “emotion-to-music” generator.
+
+It is an evolving exploration of:
+- emotionally adaptive AI systems
+- cinematic pacing intelligence
+- narrative-aware soundtrack synthesis
+- emotional continuity modeling
+- computational emotional storytelling
+
+The goal is to bridge storytelling and adaptive sound design through emotionally intelligent AI systems.
+
+---
+
+# 👨‍💻 Author
+
+Developed by Abdul Samad
+
+GitHub:
+https://github.com/samad-esc
+
+---
+
+# ⭐ Project Status
+
+## StoryTone V2.5 — Cinematic Refinement Phase
+
+Current focus:
+- cinematic realism
+- emotional continuity
+- adaptive soundtrack behavior
+- narrative pacing intelligence
+- emotionally immersive sound design
+
+---
+
+# 📜 License
+
+This project is open-source and available under the MIT License.
