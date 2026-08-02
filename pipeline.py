@@ -4,6 +4,13 @@ from pydub import AudioSegment
 from nltk.tokenize import sent_tokenize
 from scene_engine import SceneEngine
 from arc_engine import ArcEngine
+from atmosphere_engine import AtmosphereEngine
+from memory_engine import StoryMemory
+from character_engine import CharacterEngine
+from character_intelligence import CharacterIntelligence
+from narrative_state import NarrativeState
+from timeline_engine import StoryTimeline
+import copy
 import nltk
 import os
 
@@ -22,6 +29,13 @@ class StoryPipeline:
         self.music_engine = MusicEngine()
         self.scene_engine = SceneEngine()
         self.arc_engine = ArcEngine()
+        self.atmosphere_engine = AtmosphereEngine()
+        self.memory_engine = StoryMemory()
+        self.character_engine = CharacterEngine()
+        self.character_intelligence = CharacterIntelligence(
+            self.character_engine
+        )
+        self.timeline = StoryTimeline()
 
     def process_story(self, story_text):
         """
@@ -73,6 +87,23 @@ class StoryPipeline:
                     len(parts)
                 )
             )
+
+            atmosphere = (
+               self.atmosphere_engine
+               .detect_atmosphere(part)
+            )
+
+            characters = (
+                self.character_intelligence
+                .process_segment(part, idx)
+            )
+
+            self.memory_engine.update(
+                dominant_emotion,
+                scene_type,
+                atmosphere
+            )
+
             emotion_vector = analysis["emotion_vector"]
 
             confidence = analysis["confidence"]
@@ -91,7 +122,9 @@ class StoryPipeline:
                 f"[Pipeline] Segment {idx+1}: "
                 f"{arc_stage} | "
                 f"{scene_type} | "
+                f"{atmosphere} | "
                 f"{dominant_emotion}"
+                f"{characters}"
             )
 
             # 4. Store emotional state
@@ -104,7 +137,39 @@ class StoryPipeline:
                 "is_release": is_release,
                 "scene_type": scene_type,
                 "arc_stage": arc_stage,
-            })
+                "atmosphere": atmosphere,
+                "memory_depth": len(
+                    self.memory_engine.memory[
+                        "emotion_history"
+                    ]
+                ),
+                "characters": characters,
+                
+           })
+
+            # 4b. Build the standard NarrativeState representation
+            character_importance = {
+                name: self.character_intelligence.get_importance(name)
+                for name in characters
+            }
+
+            narrative_state = NarrativeState(
+                segment_index=idx,
+                text=part.strip(),
+                emotion=dominant_emotion,
+                confidence=confidence,
+                emotion_vector=emotion_vector,
+                scene=scene_type,
+                arc=arc_stage,
+                atmosphere=atmosphere,
+                characters=characters,
+                importance=character_importance,
+                memory=copy.deepcopy(self.memory_engine.get_memory()),
+                is_climax=is_climax,
+                is_release=is_release
+            )
+
+            self.timeline.add_state(narrative_state)
 
             # 5. Generate music
             # Adaptive duration based on narrative weight
@@ -122,7 +187,10 @@ class StoryPipeline:
             duration += confidence * 2
 
             audio_file = self.music_engine.generate_music(
-                emotion_vector,
+                emotion_vector=emotion_vector,
+                scene_type=scene_type,
+                atmosphere=atmosphere,
+                arc_stage=arc_stage,
                 duration=duration,
                 is_climax=is_climax,
                 is_release=is_release,
@@ -175,6 +243,19 @@ class StoryPipeline:
 
         print("======================================\n")
 
+        print("\n========== STORY MEMORY ==========")
+
+        print(
+            self.memory_engine.get_memory()
+        )
+
+        print("==================================\n")
+        
+        print(
+            self.character_engine
+            .get_character_memory()
+        )
+
         return output_file, emotion_timeline
 
     def _split_story(self, story_text):
@@ -183,3 +264,4 @@ class StoryPipeline:
         """
 
         return sent_tokenize(story_text)
+    
