@@ -58,7 +58,7 @@ st.markdown(
 # HEADER
 # ----------------------
 st.markdown(
-    "<div class='main-title'>🎼 StoryTone</div>",
+    "<div class='main-title'> StoryTone</div>",
     unsafe_allow_html=True
 )
 
@@ -89,7 +89,7 @@ st.markdown(
 # INPUT SECTION
 # ----------------------
 st.markdown(
-    "<div class='section-title'>📖 Your Story</div>",
+    "<div class='section-title'> Your Story</div>",
     unsafe_allow_html=True
 )
 
@@ -139,13 +139,13 @@ if generate_button:
             story_text
         )
 
-        status.success("✅ Soundtrack generated successfully!")
+        status.success("Soundtrack generated successfully!")
 
         # ----------------------
         # SOUNDTRACK OUTPUT
         # ----------------------
         st.markdown(
-            "<div class='section-title'>🎧 Generated Soundtrack</div>",
+            "<div class='section-title'> Generated Soundtrack</div>",
             unsafe_allow_html=True
         )
 
@@ -186,7 +186,7 @@ if generate_button:
         # EMOTION TIMELINE GRAPH
         # ----------------------
         st.markdown(
-            "<div class='section-title'>🎭 Emotional Timeline</div>",
+            "<div class='section-title'> Emotional Timeline</div>",
             unsafe_allow_html=True
         )
 
