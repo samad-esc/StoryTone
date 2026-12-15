@@ -301,7 +301,7 @@ https://github.com/samad-esc
 
 ---
 
-# ⭐ Project Status
+# ⭐ Project Status 
 
 ## StoryTone V2.5 — Cinematic Refinement Phase
 
